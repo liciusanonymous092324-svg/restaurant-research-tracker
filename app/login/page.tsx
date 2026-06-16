@@ -16,7 +16,6 @@ export default function LoginPage() {
 
     try {
       await signInWithEmailAndPassword(auth, email, password);
-
       router.push("/restaurants");
     } catch (error: any) {
       alert(error.message);
@@ -26,9 +25,7 @@ export default function LoginPage() {
   return (
     <main className="min-h-screen bg-[#f5f5f5] flex items-center justify-center p-6">
       <div className="w-full max-w-md bg-white rounded-3xl shadow-xl p-6">
-        <h1 className="text-3xl font-bold text-black mb-2">
-          Login
-        </h1>
+        <h1 className="text-3xl font-bold text-black mb-2">Login</h1>
 
         <p className="text-gray-500 mb-6">
           Sign in to access your restaurant research tracker.
@@ -40,7 +37,7 @@ export default function LoginPage() {
             placeholder="Email Address"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full p-4 rounded-2xl bg-[#fafafa] border border-gray-200 text-black placeholder-gray-400 focus:outline-none focus:border-black"
+            className="w-full p-4 rounded-2xl bg-[#fafafa] border border-gray-200 text-black"
             required
           />
 
@@ -49,13 +46,13 @@ export default function LoginPage() {
             placeholder="Password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full p-4 rounded-2xl bg-[#fafafa] border border-gray-200 text-black placeholder-gray-400 focus:outline-none focus:border-black"
+            className="w-full p-4 rounded-2xl bg-[#fafafa] border border-gray-200 text-black"
             required
           />
 
           <button
             type="submit"
-            className="w-full bg-black text-white p-4 rounded-2xl font-semibold hover:opacity-90 transition"
+            className="w-full bg-black text-white p-4 rounded-2xl font-semibold"
           >
             Login
           </button>
