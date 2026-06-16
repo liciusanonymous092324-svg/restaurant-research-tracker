@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState } from "react";
 import { collection, getDocs, orderBy, query } from "firebase/firestore";
@@ -34,7 +34,6 @@ export default function Restaurants() {
       setRestaurants(data);
       setLoading(false);
     };
-
     fetchRestaurants();
   }, []);
 
@@ -42,7 +41,9 @@ export default function Restaurants() {
     <main className="min-h-screen bg-[#f5f5f5] p-6">
       <div className="max-w-md mx-auto">
         <div className="flex items-center justify-between mb-6">
-          <h1 className="text-3xl font-bold text-black">Restaurants</h1>
+          <Link href="/" className="text-sm text-gray-500 hover:text-black transition">
+            Back to Dashboard
+          </Link>
           <Link
             href="/add-restaurant"
             className="bg-black text-white px-4 py-2 rounded-2xl text-sm font-medium hover:opacity-90 transition"
@@ -50,6 +51,7 @@ export default function Restaurants() {
             + Add
           </Link>
         </div>
+        <h1 className="text-3xl font-bold text-black mb-6">Restaurants</h1>
 
         {loading && (
           <p className="text-gray-400 text-center mt-10">Loading...</p>

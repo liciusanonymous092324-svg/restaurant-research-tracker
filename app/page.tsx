@@ -1,6 +1,26 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { collection, getDocs } from "firebase/firestore";
+import { db } from "@/lib/firebase";
 import Link from "next/link";
 
 export default function Home() {
+  const [total, setTotal] = useState(0);
+  const [highInterest, setHighInterest] = useState(0);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchStats = async () => {
+      const snapshot = await getDocs(collection(db, "restaurants"));
+      const data = snapshot.docs.map((doc) => doc.data());
+      setTotal(data.length);
+      setHighInterest(data.filter((r) => r.interestLevel === "High").length);
+      setLoading(false);
+    };
+    fetchStats();
+  }, []);
+
   return (
     <main className="min-h-screen bg-gray-100 p-4">
       <div className="mb-6">
@@ -14,26 +34,29 @@ export default function Home() {
       <div className="grid grid-cols-1 gap-4">
         <div className="bg-white rounded-2xl shadow p-5">
           <h2 className="text-gray-500 text-sm">Restaurants Visited</h2>
-          <p className="text-3xl font-bold mt-2">12</p>
+          <p className="text-3xl font-bold mt-2">
+            {loading ? "..." : total}
+          </p>
         </div>
         <div className="bg-white rounded-2xl shadow p-5">
-          <h2 className="text-gray-500 text-sm">Interested Restaurants</h2>
-          <p className="text-3xl font-bold mt-2 text-green-600">5</p>
+          <h2 className="text-gray-500 text-sm">High Interest</h2>
+          <p className="text-3xl font-bold mt-2 text-green-600">
+            {loading ? "..." : highInterest}
+          </p>
         </div>
         <div className="bg-white rounded-2xl shadow p-5">
-          <h2 className="text-gray-500 text-sm">Follow-Ups Pending</h2>
-          <p className="text-3xl font-bold mt-2 text-orange-500">3</p>
+          <h2 className="text-gray-500 text-sm">Medium & Low Interest</h2>
+          <p className="text-3xl font-bold mt-2 text-orange-500">
+            {loading ? "..." : total - highInterest}
+          </p>
         </div>
       </div>
       <div className="mt-8">
-        <h2 className="text-xl font-semibold mb-4">Recent Visits</h2>
-        <div className="bg-white rounded-2xl shadow p-4 mb-3">
-          <h3 className="font-semibold">PotBelly Shack</h3>
-          <p className="text-sm text-gray-500">East Legon • High Interest</p>
-        </div>
-        <div className="bg-white rounded-2xl shadow p-4 mb-3">
-          <h3 className="font-semibold">Kukun</h3>
-          <p className="text-sm text-gray-500">Osu • Medium Interest</p>
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-xl font-semibold">All Restaurants</h2>
+          <Link href="/restaurants" className="text-sm text-purple-700 font-medium hover:underline">
+            View all
+          </Link>
         </div>
       </div>
       <Link
